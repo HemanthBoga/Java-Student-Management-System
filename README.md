@@ -1,20 +1,18 @@
 # Java Student Management System
 
-## Overview
-A console-based Student Management System built with Core Java, Object-Oriented Programming (OOP), JDBC, and MySQL. It demonstrates full CRUD (Create, Read, Update, Delete) operations, prepared statements, and exception handling.
+A console-based Student Management System built with Java and MySQL (JDBC).
 
 ## Features
 - Add new student records with input validation
 - View all registered students
-- Search student records
-- Update student course details
-- Delete student records safely using JDBC PreparedStatements
+- Search students by name or email
+- Update student course
+- Delete student records
 
 ## Tech Stack
-- Java (JDK 11+)
-- JDBC (Java Database Connectivity)
-- MySQL 8+
-- SQL
+- **Language:** Java
+- **Database:** MySQL
+- **Connectivity:** JDBC (`mysql-connector-j`)
 
 ## Project Structure
 ```
@@ -34,15 +32,34 @@ Java-Student-Management-System/
 1. **Set up the database:**
    Run `sql/schema.sql` in your MySQL server to create the `student_management` database and `students` table.
 
-2. **Configure database credentials:**
-   Update `DB_URL` (`URL`), `DB_USER` (`USER`), and `DB_PASSWORD` (`PASSWORD`) in `src/StudentDAO.java` to match your MySQL configuration.
+2. **Configure database environment variables:**
+   Set the following environment variables (defaults are `jdbc:mysql://localhost:3306/student_management`, `root`, and `""`):
+   - `DB_URL`
+   - `DB_USER`
+   - `DB_PASSWORD`
 
-3. **Compile the project:**
-   ```bash
-   javac -cp .:mysql-connector-j.jar src/*.java
+   **Windows (Command Prompt):**
+   ```cmd
+   set DB_URL=jdbc:mysql://localhost:3306/student_management
+   set DB_USER=root
+   set DB_PASSWORD=your_password
    ```
 
-4. **Run the application:**
+   **Linux / macOS:**
    ```bash
-   java -cp .:mysql-connector-j.jar:src Main
+   export DB_URL="jdbc:mysql://localhost:3306/student_management"
+   export DB_USER="root"
+   export DB_PASSWORD="your_password"
    ```
+
+3. **Compile and run the project:**
+   - **Windows (`;`):**
+     ```cmd
+     javac -cp ".;mysql-connector-j.jar" src\*.java
+     java -cp ".;mysql-connector-j.jar;src" Main
+     ```
+   - **Linux / macOS (`:`):**
+     ```bash
+     javac -cp ".:mysql-connector-j.jar" src/*.java
+     java -cp ".:mysql-connector-j.jar:src" Main
+     ```
