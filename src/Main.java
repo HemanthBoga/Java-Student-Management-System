@@ -10,16 +10,17 @@ public class Main {
             System.out.println("\n=== Student Management System ===");
             System.out.println("1. Add Student");
             System.out.println("2. View All Students");
-            System.out.println("3. Update Student Course");
-            System.out.println("4. Delete Student");
-            System.out.println("5. Exit");
+            System.out.println("3. Search Students");
+            System.out.println("4. Update Student Course");
+            System.out.println("5. Delete Student");
+            System.out.println("6. Exit");
             System.out.print("Enter choice: ");
 
             int choice;
             try {
                 choice = Integer.parseInt(scanner.nextLine().trim());
             } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Enter a number from 1 to 5.");
+                System.out.println("Invalid input. Please enter a number.");
                 continue;
             }
 
@@ -37,7 +38,7 @@ public class Main {
                         boolean added = dao.addStudent(new Student(name, email, course, age));
                         System.out.println(added ? "Student added successfully." : "Failed to add student.");
                     } catch (NumberFormatException e) {
-                        System.out.println("Invalid age.");
+                        System.out.println("Invalid age. Student not added.");
                     }
                     break;
                 case 2:
@@ -49,6 +50,16 @@ public class Main {
                     }
                     break;
                 case 3:
+                    System.out.print("Enter name or email to search: ");
+                    String keyword = scanner.nextLine().trim();
+                    List<Student> results = dao.searchStudents(keyword);
+                    if (results.isEmpty()) {
+                        System.out.println("No matching students found.");
+                    } else {
+                        results.forEach(System.out::println);
+                    }
+                    break;
+                case 4:
                     System.out.print("Student ID to update: ");
                     try {
                         int id = Integer.parseInt(scanner.nextLine().trim());
@@ -60,7 +71,7 @@ public class Main {
                         System.out.println("Invalid ID.");
                     }
                     break;
-                case 4:
+                case 5:
                     System.out.print("Student ID to delete: ");
                     try {
                         int id = Integer.parseInt(scanner.nextLine().trim());
@@ -70,7 +81,7 @@ public class Main {
                         System.out.println("Invalid ID.");
                     }
                     break;
-                case 5:
+                case 6:
                     System.out.println("Exiting...");
                     scanner.close();
                     return;
